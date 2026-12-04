@@ -8,6 +8,8 @@ namespace MathSurvive.Core.Progress;
 
 public static class ProgressSaveCodec
 {
+    private const string PhysicsSectionId = "physics";
+
     private static readonly JsonSerializerOptions Options = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
@@ -48,6 +50,14 @@ public static class ProgressSaveCodec
         var snapshot = new QuizProgressSnapshot(data.EnabledSectionIds, data.Sections.Select(s =>
             new SectionProgressSnapshot(s.SectionId!, s.Level, s.CorrectStreak, s.WrongStreak,
                 s.UsedQuestionIds?.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<string>)kv.Value)!)).ToList());
-        return ProgressRules.IsValid(snapshot, packs.Select(p => p.Section), config) ? snapshot : null;
+        if (!ProgressRules.IsValid(snapshot, packs.Select(p => p.Section), config))
+            return null;
+        if (data.Version == 2
+            && data.EnabledSectionIds is not null
+            && packs.Any(p => p.Section.Id == PhysicsSectionId)
+            && snapshot.Sections.All(s => s.SectionId != PhysicsSectionId)
+            && !data.EnabledSectionIds.Contains(PhysicsSectionId))
+            snapshot = snapshot with { EnabledSectionIds = data.EnabledSectionIds.Append(PhysicsSectionId).ToArray() };
+        return snapshot;
     }
 }

@@ -48,8 +48,8 @@ public class RoomLayoutTests
         var slots = RoomLayout.SectionSlots(1920, 1040, 1.0);
         // Персонаж 60 логических px, облачко «!» над ним — ещё 36.
         Assert.All(slots, s => Assert.True(s.Plate.Y + s.Plate.H <= 1040 - 96 && s.Coin.Y + s.Coin.H <= 1040 - 96));
-        Assert.Equal(new PixelRect(489, 848, 128, 84), slots[0].Plate);
-        Assert.Equal(new PixelRect(623, 870, 40, 40), slots[0].Coin);
-        Assert.Equal(192.0, RoomLayout.PlayerFeet(1920, 1040).x, 1e-6);
+        Assert.Equal(new PixelRect(393, 848, 128, 84), slots[0].Plate);
+        Assert.Equal(new PixelRect(527, 870, 40, 40), slots[0].Coin);
+        Assert.Equal(160.0, RoomLayout.PlayerFeet(1920, 1040).x, 1e-6);
     }
 }

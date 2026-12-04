@@ -7,13 +7,13 @@ namespace MathSurvive.Core.Layout;
 public readonly record struct SectionSlot(PixelRect Plate, PixelRect Coin);
 
 /// <summary>
-/// Комната выбора разделов: стена внизу окна, пять колонок по 20 % ширины. В первой стоит персонаж,
+/// Комната выбора разделов: стена внизу окна разделена на равные колонки. В первой стоит персонаж,
 /// в остальных над его головой висят разделы. Размеры заданы в логических px и умножаются на scale;
 /// результат — физические px окна.
 /// </summary>
 public static class RoomLayout
 {
-    public const int SectionCount = 4;
+    public const int SectionCount = 5;
 
     private const double PlateWidth = 128;
     private const double PlateHeight = 84;
@@ -26,13 +26,14 @@ public static class RoomLayout
     private const double PlateBottom = 108;
     private const double WallHeight = 210;
 
-    /// <summary>Центр колонки по X: 10, 30, 50, 70, 90 % ширины окна.</summary>
-    private static double ColumnCenterX(int windowW, int column) => windowW * (0.1 + 0.2 * column);
+    /// <summary>Центр колонки по X: первая колонка отведена персонажу, остальные — разделам.</summary>
+    private static double ColumnCenterX(int windowW, int column) => windowW / (SectionCount + 1.0) * (column + 0.5);
 
     public static IReadOnlyList<SectionSlot> SectionSlots(int windowW, int windowH, double scale)
     {
         // В узком окне монета и табличка сужаются, чтобы между соседями оставался зазор.
-        var available = windowW * 0.2 - SlotGap * scale;
+        var columnWidth = windowW / (SectionCount + 1.0);
+        var available = columnWidth - SlotGap * scale;
         var coin = Math.Min(CoinDiameter * scale, available * MaxCoinShare);
         var gap = CoinGap * scale;
         var plateW = Math.Min(PlateWidth * scale, available - gap - coin);
