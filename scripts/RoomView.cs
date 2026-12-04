@@ -18,6 +18,7 @@ public partial class RoomView : Node3D
         ("algebra", "x²", "Алгебра"),
         ("geometry", "△", "Геометрия"),
         ("analysis", "∫", "Математический анализ"),
+        ("physics", "F", "Физика"),
     };
 
     private const float WallDepth = 0.6f;

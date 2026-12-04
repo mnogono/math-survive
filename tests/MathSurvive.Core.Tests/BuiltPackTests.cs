@@ -67,11 +67,11 @@ public class BuiltPackTests
     [Fact]
     public void All_pack_question_ids_are_unique_across_sections()
     {
-        var ids = new[] { "test", "arithmetic", "algebra", "geometry", "analysis" }
+        var ids = new[] { "test", "arithmetic", "algebra", "geometry", "analysis", "physics" }
             .SelectMany(id => LoadPack(id).Pack.Questions.Select(q => q.Id))
             .ToList();
 
-        Assert.Equal(409, ids.Count);
+        Assert.Equal(509, ids.Count);
         Assert.Equal(ids.Count, ids.Distinct().Count());
     }
 
@@ -80,6 +80,7 @@ public class BuiltPackTests
     [InlineData("algebra", 40, 35, 25)]
     [InlineData("analysis", 40, 35, 25)]
     [InlineData("geometry", 40, 35, 25)]
+    [InlineData("physics", 40, 35, 25)]
     public void Section_pack_matches_source_and_distribution(string id, int l1, int l2, int l3)
     {
         var (pack, packDir) = LoadPack(id);

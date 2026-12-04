@@ -13,7 +13,7 @@ namespace MathSurvive.Game;
 public partial class Main : Node3D
 {
     /// <summary>Разделы комнаты; по умолчанию включены все.</summary>
-    private static readonly string[] SectionIds = { "arithmetic", "algebra", "geometry", "analysis" };
+    private static readonly string[] SectionIds = { "arithmetic", "algebra", "geometry", "analysis", "physics" };
 
     /// <summary>Пауза между отладочными выстрелами <c>--fire</c>: монета успевает перевернуться.</summary>
     private const double DebugFireIntervalSec = 0.6;
